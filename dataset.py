@@ -67,28 +67,50 @@ TRUE_LABELS = [
     "negative",  # "I am not happy about this"
 ]
 
-# TODO: Add 5-10 more posts and labels.
+# ---------------------------------------------------------------------
+# Expanded dataset (Part 1)
+# ---------------------------------------------------------------------
 #
-# Requirements:
-#   - For every new post you add to SAMPLE_POSTS, you must add one
-#     matching label to TRUE_LABELS.
-#   - SAMPLE_POSTS and TRUE_LABELS must always have the same length.
-#   - Include a variety of language styles, such as:
-#       * Slang ("lowkey", "highkey", "no cap")
-#       * Emojis (":)", ":(", "🥲", "😂", "💀")
-#       * Sarcasm ("I absolutely love getting stuck in traffic")
-#       * Ambiguous or mixed feelings
-#
-# Tips:
-#   - Try to create some examples that are hard to label even for you.
-#   - Make a note of any examples that you and a friend might disagree on.
-#     Those "edge cases" are interesting to inspect for both the rule based
-#     and ML models.
-#
-# Example of how you might extend the lists:
-#
-# SAMPLE_POSTS.append("Lowkey stressed but kind of proud of myself")
-# TRUE_LABELS.append("mixed")
-#
-# Remember to keep them aligned:
-#   len(SAMPLE_POSTS) == len(TRUE_LABELS)
+# These extra posts mix slang, emojis, sarcasm, and genuinely mixed
+# feelings. A few are deliberately hard to label, and some are designed
+# to trip up the rule based model (see notes). Each .append() pairs one
+# post with one label so the two lists stay the same length.
+
+SAMPLE_POSTS.append("Lowkey stressed but highkey proud of myself rn")
+TRUE_LABELS.append("mixed")          # tension between stressed + proud
+
+SAMPLE_POSTS.append("this movie was straight up fire 🔥🔥")
+TRUE_LABELS.append("positive")       # "fire" = slang for great
+
+SAMPLE_POSTS.append("I absolutely love getting stuck in traffic for two hours")
+TRUE_LABELS.append("negative")       # SARCASM — "love" makes the rule model fail
+
+SAMPLE_POSTS.append("ugh mondays 💀")
+TRUE_LABELS.append("negative")       # 💀 used to mean "I'm dead / done"
+
+SAMPLE_POSTS.append("not bad at all honestly")
+TRUE_LABELS.append("positive")       # negation: "not bad" -> good
+
+SAMPLE_POSTS.append("I'm fine 🙂")
+TRUE_LABELS.append("neutral")        # EDGE CASE: 🙂 reads as passive-aggressive
+                                     # to some people -> reasonable disagreement
+
+SAMPLE_POSTS.append("honestly today was just okay nothing special")
+TRUE_LABELS.append("neutral")        # flat / low-energy, no strong signal
+
+SAMPLE_POSTS.append("so happy i could cry 😭")
+TRUE_LABELS.append("positive")       # EDGE CASE: positive words + a "crying"
+                                     # emoji -> easy to misread as mixed/negative
+
+SAMPLE_POSTS.append("this is the worst best day ever lol")
+TRUE_LABELS.append("mixed")          # explicit contradiction
+
+SAMPLE_POSTS.append("wicked excited for the concert tonight")
+TRUE_LABELS.append("positive")       # "wicked" = slang intensifier, not negative
+
+# Sanity check: the two lists must stay aligned or main.py / ml_experiments.py
+# will produce misaligned or crashing results.
+assert len(SAMPLE_POSTS) == len(TRUE_LABELS), (
+    f"SAMPLE_POSTS ({len(SAMPLE_POSTS)}) and TRUE_LABELS "
+    f"({len(TRUE_LABELS)}) must be the same length."
+)
